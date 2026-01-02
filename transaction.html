@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Send Transaction | CryptoIntel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">CryptoIntel</div>
+    <a href="/dashboard">Dashboard</a>
+    <a class="active">Send</a>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <h2>Send Coins</h2>
+      <form method="post">
+        <input name="receiver" placeholder="Receiver Address" required>
+        <input name="amount" type="number" placeholder="Amount" required>
+        <button>Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

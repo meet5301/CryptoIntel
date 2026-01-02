@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CryptoIntel | Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">CryptoIntel</h2>
+    <nav>
+      <a class="active">Dashboard</a>
+     
+      <a href="/transaction/send">Send</a>
+      
+      <a href="/blockchain/view">Blockchain</a>
+      <a href="/ai/monitor">AI Monitor</a>
+      
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <h3>Balance</h3>
+        <h1>{{ wallet.balance }} CSC</h1>
+        <span class="positive">+20%</span>
+      </div>
+      <div class="status">
+        <span class="dot"></span> AI ACTIVE
+      </div>
+    </header>
+
+    <!-- CHART -->
+    <section class="chart-card">
+      <h4>Transaction Activity</h4>
+      <div class="fake-chart">📈 Chart Placeholder</div>
+    </section>
+
+    <!-- CARDS -->
+    <section class="cards">
+      <div class="card">
+        <p>Total Transactions</p>
+        <h2>{{ received_transactions|length }}</h2>
+      </div>
+      <div class="card">
+        <p>Blocks Mined</p>
+        <h2>✔</h2>
+      </div>
+      <div class="card">
+        <p>AI Alerts</p>
+        <h2 class="danger">Suspicious</h2>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section class="table-card">
+      <h4>Received Transactions</h4>
+      <table>
+        <tr>
+          <th>From</th>
+          <th>Amount</th>
+        </tr>
+        {% for tx in received_transactions %}
+        <tr>
+          <td>{{ tx.sender }}</td>
+          <td>{{ tx.amount }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

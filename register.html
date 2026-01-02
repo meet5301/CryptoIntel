@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register | CryptoIntel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="auth">
+  <h2>Create Wallet</h2>
+  <form method="post">
+    <input name="username" placeholder="Username" required>
+    <input name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button>Register</button>
+  </form>
+  <p>Already have account? <a href="/login" class="positive">Login</a></p>
+</div>
+
+</body>
+</html>

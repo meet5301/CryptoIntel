@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Monitor | CryptoIntel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">CryptoIntel</div>
+    <a href="/dashboard">Dashboard</a>
+    <a class="active">AI Monitor</a>
+  </div>
+
+  <div class="main">
+    <div class="table-card">
+      <h2>AI Transaction Analysis</h2>
+      <table>
+        <tr><th>Sender</th><th>Amount</th><th>Status</th></tr>
+        {% for tx in transactions %}
+        <tr>
+          <td>{{ tx.sender }}</td>
+          <td>{{ tx.amount }}</td>
+          <td class="{% if tx.ai_status=='Suspicious' %}danger{% else %}positive{% endif %}">
+            {{ tx.ai_status }}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

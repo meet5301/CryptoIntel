@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wallet | CryptoIntel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">CryptoIntel</div>
+    <a href="/dashboard">Dashboard</a>
+    <a class="active">Wallet</a>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <h2>My Wallet</h2>
+      <p><b>Address:</b> {{ wallet.wallet_address }}</p>
+      <p><b>Balance:</b> <span class="positive">{{ wallet.balance }} CSC</span></p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

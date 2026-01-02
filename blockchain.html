@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blockchain Explorer | CryptoIntel</title>
+
+  <!-- COMMON DARK THEME CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR (same as other pages) -->
+  <div class="sidebar">
+    <div class="logo">CryptoIntel</div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/wallet">Wallet</a>
+    <a href="/transaction/send">Send</a>
+    <a href="/transactions">Transactions</a>
+    <a class="active" href="/blockchain/view">Blockchain</a>
+    <a href="/ai/monitor">AI Monitor</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <div class="card">
+      <h2>Blockchain Explorer</h2>
+      <p class="muted">
+        View all blocks generated in the CryptoIntel blockchain network.
+      </p>
+    </div>
+
+    {% for block in chain %}
+    <div class="card">
+      <h3>Block #{{ block.index }}</h3>
+
+      <p><b>Timestamp:</b> {{ block.timestamp }}</p>
+      <p><b>Previous Hash:</b><br>{{ block.previous_hash }}</p>
+      <p><b>Hash:</b><br>{{ block.hash }}</p>
+      <p><b>Nonce:</b> {{ block.nonce }}</p>
+
+      <hr style="border:1px solid #1f2937; margin:15px 0;">
+
+      <h4>Transactions</h4>
+
+      {% if block.transactions %}
+        <table>
+          <tr>
+            <th>Sender</th>
+            <th>Receiver</th>
+            <th>Amount</th>
+          </tr>
+          {% for tx in block.transactions %}
+          <tr>
+            <td>{{ tx.sender }}</td>
+            <td>{{ tx.receiver }}</td>
+            <td class="positive">{{ tx.amount }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <p class="muted">No transactions in this block.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+</body>
+</html>
